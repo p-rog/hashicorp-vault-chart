@@ -19,6 +19,9 @@ vault:
   injector:
     # -- Vault agent injection support
     enabled: false
+  ui:
+    # -- Vault UI support
+    enabled: true
   server:
     networkPolicy:
       enabled: true
@@ -77,10 +80,6 @@ vault:
             port: 443
           - protocol: TCP
             port: 6443
-  ui:
-    # -- Vault UI support
-    enabled: true
-  server:
     # -- Additional environment variables injected in the vault pod
     extraEnvironmentVars:
       VAULT_CACERT: /var/run/secrets/kubernetes.io/serviceaccount/service-ca.crt
