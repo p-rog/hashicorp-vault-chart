@@ -7,6 +7,12 @@ global:
   # -- The DNS entry for the cluster the chart is being rendered on with the apps. prefix
   localClusterDomain: apps.foo.cluster.com
 
+# -- Default-deny NetworkPolicy for the vault namespace
+# When enabled, blocks all ingress and egress for pods without an explicit allow policy.
+# Disabled by default — enable via pattern-level overrides based on the pattern needs.
+defaultDenyNetworkPolicy:
+  enabled: false
+
 # -- A number of settings passed down to the vault subchart
 # @default -- depends on the individual settings
 vault:
