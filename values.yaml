@@ -11,7 +11,7 @@ global:
 # When enabled, blocks all ingress and egress for pods without an explicit allow policy.
 # Disabled by default — enable via pattern-level overrides based on the pattern needs.
 defaultDenyNetworkPolicy:
-  enabled: false
+  enabled: true
 
 # -- A number of settings passed down to the vault subchart
 # @default -- depends on the individual settings
@@ -19,6 +19,64 @@ vault:
   injector:
     # -- Vault agent injection support
     enabled: false
+  server:
+    networkPolicy:
+      enabled: true
+      ingress:
+        - ports:
+          - protocol: TCP
+            port: 8200
+          from:
+          - namespaceSelector:
+              matchLabels:
+                policy-group.network.openshift.io/ingress: ""
+        - ports:
+          - protocol: TCP
+            port: 8200
+          from:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: qtodo
+        - ports:
+          - protocol: TCP
+            port: 8201
+          from:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/name: vault
+                component: server
+      egress:
+        - ports:
+          - protocol: UDP
+            port: 5353
+          - protocol: TCP
+            port: 5353
+          to:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: openshift-dns
+        - ports:
+          - protocol: TCP
+            port: 443
+          - protocol: TCP
+            port: 8443
+          to:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: zero-trust-workload-identity-manager
+        - ports:
+          - protocol: TCP
+            port: 8201
+          to:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/name: vault
+                component: server
+        - ports:
+          - protocol: TCP
+            port: 443
+          - protocol: TCP
+            port: 6443
   ui:
     # -- Vault UI support
     enabled: true
